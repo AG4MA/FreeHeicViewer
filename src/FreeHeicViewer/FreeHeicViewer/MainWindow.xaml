@@ -1,6 +1,7 @@
 ﻿<Window x:Class="FreeHeicViewer.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:helpers="clr-namespace:FreeHeicViewer.Helpers"
         Title="Free HEIC Viewer"
         Width="1100" Height="750"
         MinWidth="480" MinHeight="360"
@@ -22,33 +23,43 @@
         <!-- ============ TOOLBAR ============ -->
         <Border Grid.Row="0" Background="{StaticResource Surface0Brush}" Padding="6,3">
             <WrapPanel Orientation="Horizontal">
-                <Button Content="📂 Apri"        ToolTip="Apri file (Ctrl+O)"
+                <Button Content="{Binding Toolbar_Open, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_Open, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="OpenButton_Click"/>
-                <Button Content="💾 Salva come"  ToolTip="Converti e salva (Ctrl+S)"
+                <Button Content="{Binding Toolbar_SaveAs, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_SaveAs, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="SaveAsButton_Click"/>
                 <Rectangle Width="1" Fill="{StaticResource Surface1Brush}" Margin="6,4"/>
 
-                <Button Content="🔍+"  ToolTip="Zoom avanti (+)"
+                <Button Content="{Binding Toolbar_ZoomIn, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_ZoomIn, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="ZoomIn_Click"/>
-                <Button Content="🔍−"  ToolTip="Zoom indietro (−)"
+                <Button Content="{Binding Toolbar_ZoomOut, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_ZoomOut, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="ZoomOut_Click"/>
-                <Button Content="↕ Adatta"  ToolTip="Adatta alla finestra (F)"
+                <Button Content="{Binding Toolbar_Fit, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_Fit, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="FitToWindow_Click"/>
-                <Button Content="1:1"       ToolTip="Dimensione reale (1)"
+                <Button Content="{Binding Toolbar_ActualSize, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_ActualSize, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="ActualSize_Click"/>
                 <Rectangle Width="1" Fill="{StaticResource Surface1Brush}" Margin="6,4"/>
 
-                <Button Content="◀ Prec"  ToolTip="Immagine precedente (←)"
+                <Button Content="{Binding Toolbar_Prev, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_Prev, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="PrevImage_Click"/>
-                <Button Content="▶ Succ"  ToolTip="Immagine successiva (→)"
+                <Button Content="{Binding Toolbar_Next, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_Next, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="NextImage_Click"/>
                 <Rectangle Width="1" Fill="{StaticResource Surface1Brush}" Margin="6,4"/>
 
-                <Button Content="🔄 Ruota"  ToolTip="Ruota 90° (R)"
+                <Button Content="{Binding Toolbar_Rotate, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_Rotate, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="Rotate_Click"/>
                 <Rectangle Width="1" Fill="{StaticResource Surface1Brush}" Margin="6,4"/>
 
-                <Button Content="⭐ App predefinita"  ToolTip="Imposta come app predefinita per HEIC/HEIF"
+                <Button Content="{Binding Toolbar_DefaultApp, Source={x:Static helpers:Loc.S}}"
+                        ToolTip="{Binding Tip_DefaultApp, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}" Click="SetDefaultApp_Click"
                         Foreground="{StaticResource AccentBrush}"/>
             </WrapPanel>
@@ -66,17 +77,17 @@
                 <TextBlock Text="Free HEIC Viewer" FontSize="28" FontWeight="Bold"
                            Foreground="{StaticResource TextBrush}"
                            HorizontalAlignment="Center"/>
-                <TextBlock Text="Doppio clic su qualsiasi file .heic o .heif per aprirlo"
+                <TextBlock Text="{Binding Welcome_Subtitle, Source={x:Static helpers:Loc.S}}"
                            FontSize="15" Foreground="{StaticResource Overlay0Brush}"
                            HorizontalAlignment="Center" Margin="0,6,0,0"/>
-                <TextBlock Text="oppure trascina i file qui"
+                <TextBlock Text="{Binding Welcome_DragHint, Source={x:Static helpers:Loc.S}}"
                            FontSize="13" Foreground="{StaticResource Surface1Brush}"
                            HorizontalAlignment="Center" Margin="0,2,0,20"/>
-                <Button Content="Apri file…"
+                <Button Content="{Binding Welcome_OpenBtn, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource AccentBtn}"
                         Click="OpenButton_Click"/>
 
-                <Button Content="⭐ Imposta come app predefinita"
+                <Button Content="{Binding Welcome_DefaultBtn, Source={x:Static helpers:Loc.S}}"
                         Style="{StaticResource ToolbarBtn}"
                         Click="SetDefaultApp_Click"
                         Foreground="{StaticResource AccentBrush}"
@@ -119,7 +130,9 @@
                                  Foreground="{StaticResource AccentBrush}"
                                  Background="{StaticResource Surface0Brush}"
                                  BorderThickness="0"/>
-                    <TextBlock Text="Caricamento…" FontSize="14"
+                    <TextBlock x:Name="LoadingText"
+                               Text="{Binding Loading, Source={x:Static helpers:Loc.S}}"
+                               FontSize="14"
                                Foreground="{StaticResource SubtextBrush}"
                                HorizontalAlignment="Center" Margin="0,10,0,0"/>
                 </StackPanel>

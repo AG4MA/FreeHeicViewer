@@ -4,6 +4,7 @@ using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Media.Imaging;
 using FreeHeicViewer.Helpers;
+using FreeHeicViewer.Resources;
 using FreeHeicViewer.Services;
 using Microsoft.Win32;
 
@@ -88,7 +89,7 @@ public partial class MainWindow : Window
         }
         catch (Exception ex)
         {
-            ErrorText.Text = $"Impossibile aprire il file:\n{ex.Message}";
+            ErrorText.Text = $"{Strings.Error_CannotOpen}\n{ex.Message}";
             ShowPanel(Panel.Error);
         }
     }
@@ -163,7 +164,7 @@ public partial class MainWindow : Window
 
         var dlg = new SaveFileDialog
         {
-            Title = "Salva immagine come…",
+            Title = Strings.Dialog_SaveTitle,
             FileName = Path.GetFileNameWithoutExtension(_currentFilePath),
             Filter = "PNG|*.png|JPEG|*.jpg|BMP|*.bmp",
             FilterIndex = 1
@@ -174,13 +175,13 @@ public partial class MainWindow : Window
         try
         {
             ImageService.ConvertAndSave(_currentFilePath, dlg.FileName);
-            MessageBox.Show($"Salvato:\n{dlg.FileName}", "Free HEIC Viewer",
+            MessageBox.Show($"{Strings.Dialog_Saved}\n{dlg.FileName}", "Free HEIC Viewer",
                 MessageBoxButton.OK, MessageBoxImage.Information);
         }
         catch (Exception ex)
         {
-            MessageBox.Show($"Errore durante il salvataggio:\n{ex.Message}",
-                "Errore", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show($"{Strings.Dialog_SaveError}\n{ex.Message}",
+                Strings.Dialog_Error, MessageBoxButton.OK, MessageBoxImage.Error);
         }
     }
 
@@ -202,7 +203,7 @@ public partial class MainWindow : Window
     // ══════════════════════════════════════════════════════════════════
     private void OpenButton_Click(object sender, RoutedEventArgs e)
     {
-        var dlg = new OpenFileDialog { Title = "Apri immagine HEIC", Filter = _filter };
+        var dlg = new OpenFileDialog { Title = Strings.Dialog_OpenTitle, Filter = _filter };
         if (dlg.ShowDialog() == true)
             OpenFile(dlg.FileName);
     }

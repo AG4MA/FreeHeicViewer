@@ -47,8 +47,15 @@
   </Dependencies>
 
   <Resources>
-    <Resource Language="it-IT" />
     <Resource Language="en-US" />
+    <Resource Language="it-IT" />
+    <Resource Language="es-ES" />
+    <Resource Language="fr-FR" />
+    <Resource Language="de-DE" />
+    <Resource Language="pt-BR" />
+    <Resource Language="ja-JP" />
+    <Resource Language="zh-CN" />
+    <Resource Language="ko-KR" />
   </Resources>
 
   <Applications>

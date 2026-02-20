@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" msdata:Ordinal="0" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+
+  <!-- ═══ TOOLBAR ═══ -->
+  <data name="Toolbar_Open" xml:space="preserve"><value>📂 Open</value></data>
+  <data name="Toolbar_SaveAs" xml:space="preserve"><value>💾 Save as</value></data>
+  <data name="Toolbar_ZoomIn" xml:space="preserve"><value>🔍+</value></data>
+  <data name="Toolbar_ZoomOut" xml:space="preserve"><value>🔍−</value></data>
+  <data name="Toolbar_Fit" xml:space="preserve"><value>↕ Fit</value></data>
+  <data name="Toolbar_ActualSize" xml:space="preserve"><value>1:1</value></data>
+  <data name="Toolbar_Prev" xml:space="preserve"><value>◀ Prev</value></data>
+  <data name="Toolbar_Next" xml:space="preserve"><value>▶ Next</value></data>
+  <data name="Toolbar_Rotate" xml:space="preserve"><value>🔄 Rotate</value></data>
+  <data name="Toolbar_DefaultApp" xml:space="preserve"><value>⭐ Default app</value></data>
+
+  <!-- ═══ TOOLTIPS ═══ -->
+  <data name="Tip_Open" xml:space="preserve"><value>Open file (Ctrl+O)</value></data>
+  <data name="Tip_SaveAs" xml:space="preserve"><value>Convert &amp; save (Ctrl+S)</value></data>
+  <data name="Tip_ZoomIn" xml:space="preserve"><value>Zoom in (+)</value></data>
+  <data name="Tip_ZoomOut" xml:space="preserve"><value>Zoom out (−)</value></data>
+  <data name="Tip_Fit" xml:space="preserve"><value>Fit to window (F)</value></data>
+  <data name="Tip_ActualSize" xml:space="preserve"><value>Actual size (1)</value></data>
+  <data name="Tip_Prev" xml:space="preserve"><value>Previous image (←)</value></data>
+  <data name="Tip_Next" xml:space="preserve"><value>Next image (→)</value></data>
+  <data name="Tip_Rotate" xml:space="preserve"><value>Rotate 90° (R)</value></data>
+  <data name="Tip_DefaultApp" xml:space="preserve"><value>Set as default app for HEIC/HEIF</value></data>
+
+  <!-- ═══ WELCOME SCREEN ═══ -->
+  <data name="Welcome_Title" xml:space="preserve"><value>Free HEIC Viewer</value></data>
+  <data name="Welcome_Subtitle" xml:space="preserve"><value>Double-click any .heic or .heif file to open it</value></data>
+  <data name="Welcome_DragHint" xml:space="preserve"><value>or drag files here</value></data>
+  <data name="Welcome_OpenBtn" xml:space="preserve"><value>Open file…</value></data>
+  <data name="Welcome_DefaultBtn" xml:space="preserve"><value>⭐ Set as default app</value></data>
+
+  <!-- ═══ LOADING / ERROR ═══ -->
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="Error_CannotOpen" xml:space="preserve"><value>Cannot open file:</value></data>
+
+  <!-- ═══ DIALOGS ═══ -->
+  <data name="Dialog_OpenTitle" xml:space="preserve"><value>Open HEIC image</value></data>
+  <data name="Dialog_SaveTitle" xml:space="preserve"><value>Save image as…</value></data>
+  <data name="Dialog_Saved" xml:space="preserve"><value>Saved:</value></data>
+  <data name="Dialog_SaveError" xml:space="preserve"><value>Error saving file:</value></data>
+  <data name="Dialog_Error" xml:space="preserve"><value>Error</value></data>
+</root>
