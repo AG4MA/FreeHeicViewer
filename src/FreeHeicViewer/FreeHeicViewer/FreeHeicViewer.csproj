@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>FreeHeicViewer</AssemblyName>
+    <RootNamespace>FreeHeicViewer</RootNamespace>
+    <Version>1.0.0</Version>
+    <AssemblyTitle>Free HEIC Viewer</AssemblyTitle>
+    <Description>Free HEIC/HEIF/AVIF Image Viewer - Open Apple photos on Windows with a double-click</Description>
+    <Company>FreeHeicViewer</Company>
+    <Product>Free HEIC Viewer</Product>
+    <Copyright>MIT License</Copyright>
+    <ApplicationIcon>Assets\icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Magick.NET-Q8-AnyCPU" Version="14.10.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Assets\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    ╔══════════════════════════════════════════════════════════════════╗
+    ║  Free HEIC Viewer – MSIX Package Manifest                      ║
+    ║                                                                  ║
+    ║  This manifest is used when packaging the app for the           ║
+    ║  Microsoft Store (MSIX).  It declares:                          ║
+    ║    • File type associations (.heic, .heif, .avif, etc.)         ║
+    ║    • Visual assets (tiles, logos)                                ║
+    ║    • Required capabilities                                      ║
+    ║                                                                  ║
+    ║  HOW TO USE:                                                    ║
+    ║  1. Add a Windows Application Packaging (WAP) project to the    ║
+    ║     solution in Visual Studio.                                   ║
+    ║  2. Replace the generated Package.appxmanifest with this file.  ║
+    ║  3. Update Identity Name / Publisher to match your Store        ║
+    ║     registration.                                                ║
+    ║  4. Add the required PNG assets under the Assets\ folder.       ║
+    ╚══════════════════════════════════════════════════════════════════╝
+-->
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap3 rescap">
+
+  <!-- ── Identity ── Update these with your Store registration values -->
+  <Identity
+    Name="FreeHeicViewer"
+    Publisher="CN=FreeHeicViewer"
+    Version="1.0.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>Free HEIC Viewer</DisplayName>
+    <PublisherDisplayName>FreeHeicViewer</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <Description>Apri foto HEIC, HEIF e AVIF su Windows con un doppio clic. Gratis, veloce, senza codec aggiuntivi.</Description>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily
+      Name="Windows.Desktop"
+      MinVersion="10.0.17763.0"
+      MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="it-IT" />
+    <Resource Language="en-US" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="FreeHeicViewer"
+      Executable="FreeHeicViewer.exe"
+      EntryPoint="Windows.FullTrustApplication">
+
+      <!-- ── Visual Elements ── -->
+      <uap:VisualElements
+        DisplayName="Free HEIC Viewer"
+        Description="Visualizzatore gratuito per foto HEIC / HEIF / AVIF"
+        BackgroundColor="#1E1E2E"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png">
+        <uap:DefaultTile
+          Wide310x150Logo="Assets\Wide310x150Logo.png"
+          Square71x71Logo="Assets\SmallTile.png"
+          Square310x310Logo="Assets\LargeTile.png"
+          ShortName="HEIC Viewer" />
+        <uap:SplashScreen Image="Assets\SplashScreen.png" BackgroundColor="#1E1E2E" />
+      </uap:VisualElements>
+
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <!--  FILE TYPE ASSOCIATIONS – this is what makes double-click -->
+      <!--  work from Windows Explorer                               -->
+      <!-- ══════════════════════════════════════════════════════════ -->
+      <Extensions>
+
+        <!-- HEIC / HEIF images -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="heicimage">
+            <uap:DisplayName>HEIC / HEIF Image</uap:DisplayName>
+            <uap:Logo>Assets\heic-icon.png</uap:Logo>
+            <uap:InfoTip>Open with Free HEIC Viewer</uap:InfoTip>
+            <uap:EditFlags OpenIsSafe="true" />
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="image/heic">.heic</uap:FileType>
+              <uap:FileType ContentType="image/heif">.heif</uap:FileType>
+              <uap:FileType ContentType="image/heic-sequence">.heics</uap:FileType>
+              <uap:FileType ContentType="image/heif-sequence">.heifs</uap:FileType>
+              <uap:FileType ContentType="image/hif">.hif</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+
+        <!-- AVIF images -->
+        <uap:Extension Category="windows.fileTypeAssociation">
+          <uap:FileTypeAssociation Name="avifimage">
+            <uap:DisplayName>AVIF Image</uap:DisplayName>
+            <uap:Logo>Assets\heic-icon.png</uap:Logo>
+            <uap:InfoTip>Open with Free HEIC Viewer</uap:InfoTip>
+            <uap:EditFlags OpenIsSafe="true" />
+            <uap:SupportedFileTypes>
+              <uap:FileType ContentType="image/avif">.avif</uap:FileType>
+            </uap:SupportedFileTypes>
+          </uap:FileTypeAssociation>
+        </uap:Extension>
+
+      </Extensions>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+</Package>
