@@ -34,7 +34,7 @@
 
   <Properties>
     <DisplayName>Free HEIC Viewer</DisplayName>
-    <PublisherDisplayName>FreeHeicViewer</PublisherDisplayName>
+    <PublisherDisplayName>ALESSANDRO GALLETTA</PublisherDisplayName>
     <Logo>Assets\StoreLogo.png</Logo>
     <Description>Apri foto HEIC, HEIF e AVIF su Windows con un doppio clic. Gratis, veloce, senza codec aggiuntivi.</Description>
   </Properties>
